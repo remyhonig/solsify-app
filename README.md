@@ -2,6 +2,23 @@
 
 This repository contains public desktop releases of Solsify. The source repository is private.
 
-Download the latest macOS Apple Silicon build from [Releases](https://github.com/remyhonig/solsify-app/releases). Release assets include a SHA-256 checksum file. Builds are not yet Apple notarized; macOS may display a security warning.
+Download the latest macOS Apple Silicon build from [Releases](https://github.com/remyhonig/solsify-app/releases). Download both `Solsify-macos-arm64.zip` and `SHA256SUMS` into the same folder. Builds are ad-hoc signed but not Apple notarized. macOS may say the app is “damaged” without offering **Open Anyway**.
+
+For a release you trust, run this in Terminal from the folder containing both downloads. It extracts into a new folder, verifies both the ZIP and app, and stops without removing quarantine if either check fails:
+
+```sh
+(
+  set -e
+  shasum -a 256 -c SHA256SUMS
+  extracted=$(mktemp -d ./solsify-verified.XXXXXX)
+  ditto -x -k Solsify-macos-arm64.zip "$extracted"
+  codesign --verify --deep --strict "$extracted/Solsify.app"
+  xattr -dr com.apple.quarantine "$extracted/Solsify.app"
+  open "$extracted/Solsify.app"
+  printf 'App location: %s\n' "$extracted/Solsify.app"
+)
+```
+
+Remove older copies of `Solsify.app` so you do not open the broken v0.1.0 build by mistake. Removing quarantine bypasses Gatekeeper for this app; do it only if you trust this release. Do not disable Gatekeeper system-wide.
 
 The application needs a local music library. Soulseek integration requires a separately configured slskd daemon and account; installing the application does not start or configure either one.
