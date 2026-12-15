@@ -7,7 +7,7 @@ cask "solsify" do
   desc "Desktop music library and Soulseek client"
   homepage "https://github.com/remyhonig/solsify-app"
 
-  depends_on macos: ">= :monterey"
+  depends_on macos: :monterey
   depends_on arch: :arm64
 
   app "Solsify.app"
