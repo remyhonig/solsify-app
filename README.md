@@ -18,6 +18,15 @@ brew update && brew upgrade --cask remyhonig/solsify-app/solsify
 
 Trust the cask only after reviewing this repository and its release. This tap may deliver prerelease builds; review the [release notes](https://github.com/remyhonig/solsify-app/releases) before upgrading. Installing or upgrading the app does not change your music library, app data, or slskd configuration. If you previously installed `Solsify.app` manually, remove or move that copy yourself to avoid launching the wrong one; do not delete your app data. Homebrew does not bypass Gatekeeper. These builds are ad-hoc signed but not Apple notarized, so macOS may block the app or say it is “damaged” without offering **Open Anyway**.
 
+If macOS blocks the Homebrew-installed app, first inspect the cask's pinned checksum and the release you chose to trust. Try **Open Anyway** in System Settings → Privacy & Security. If macOS only says “damaged,” and you knowingly choose to bypass Gatekeeper for this one installation, verify the installed bundle before removing its quarantine attribute yourself:
+
+```sh
+codesign --verify --deep --strict /Applications/Solsify.app &&
+  xattr -dr com.apple.quarantine /Applications/Solsify.app
+```
+
+This is a user-initiated security exception, not part of the cask. Replace `/Applications/Solsify.app` if you chose a different Homebrew app directory. Repeat the decision after an upgrade if macOS blocks the new bundle; do not disable Gatekeeper system-wide.
+
 ## Manual ZIP download
 
 Download the latest macOS Apple Silicon build from [Releases](https://github.com/remyhonig/solsify-app/releases). Download both `Solsify-macos-arm64.zip` and `SHA256SUMS` into the same folder.
